@@ -24,6 +24,14 @@
 - Complete `skills/visual-edit` directory copied unchanged, plus one added file, `skills/visual-edit/OMP.md` (our own OMP-specific steps, not upstream text).
 - Runtime tooling uses the separately distributed `@agent-native/core`; it is not vendored. Hosted Design and its account/consent requirements are not supplied by this repository.
 
+## Jane Street Socratic tutor
+
+- Source: https://github.com/janestreet/agent_skills (`socratic-tutor`)
+- Commit: `7c6715c29548a3b39d4a9545c698ee4fd17a7213` (3 November 2026), the latest commit to touch `socratic-tutor/SKILL.md`.
+- License: MIT, Copyright (c) 2026 Jane Street Group, LLC; see `licenses/janestreet-LICENSE`.
+- `skills/socratic-tutor/SKILL.md` is copied unchanged from upstream. The upstream `LICENSE.md` is kept as `licenses/janestreet-LICENSE`, not inside the skill folder.
+- One added file, `skills/socratic-tutor/OMP.md` (our own steps for tutoring from lecture files and saving progress, not upstream text).
+
 ## Papercuts
 
 - Source: https://github.com/treygoff24/papercuts
@@ -48,4 +56,4 @@ These sources shaped our own skills. No text or code was copied; the skills are 
 
 ## Original to this repository
 
-`skills/visualize-diagram`, `skills/visualize-webpage`, `skills/ste-writing`, `skills/papercuts-maintenance`, `skills/review-gates`, `skills/eval-driven`, `skills/user-run-scripts`, `skills/demo-bar`, `skills/coordinator`, the `OMP.md` files beside skills, the installers (`scripts/`), the plugin manifests, `core/AGENTS.md`, `AGENTS.md`, `CLAUDE.md`, and the `omp/` instruction blocks (apart from the Papercuts capture text noted above) are original work under the root MIT licence.
+`skills/visualize-diagram`, `skills/visualize-webpage`, `skills/autonomous-run`, `skills/iceberg`, `skills/rex-workspace`, `skills/ste-writing`, `skills/papercuts-maintenance`, `skills/review-gates`, `skills/eval-driven`, `skills/user-run-scripts`, `skills/demo-bar`, `skills/coordinator`, the `OMP.md` files beside skills, the installers (`scripts/`), the plugin manifests, `core/AGENTS.md`, `AGENTS.md`, `CLAUDE.md`, and the `omp/` instruction blocks (apart from the Papercuts capture text noted above) are original work under the root MIT licence.

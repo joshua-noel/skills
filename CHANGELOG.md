@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `autonomous-run`, `iceberg` and `rex-workspace` (original) and `socratic-tutor` (Jane Street, MIT, pinned in the notices, with our own `OMP.md`). The catalog is now 22 skills. The README skills table gains a Source column marking `original`, upstream and adapted skills, and the credits add Jane Street. The frontmatter test now accepts a quoted `name:`, as in the unchanged upstream `socratic-tutor`.
 - Make the repository tool-neutral. `core/AGENTS.md` is now the one source of the core instructions (workflow plus the 8 principles); the root `AGENTS.md` and `CLAUDE.md` are only for working on this repository; the OMP-specific text moved to an OMP-only add-on (`omp/AGENTS.md`) that the OMP installer appends. Skill bodies no longer name OMP tools or URIs; unavoidable OMP steps are in optional `OMP.md` files (`visualize-diagram`, `visualize-webpage`, `papercuts-maintenance`, `visual-edit`).
 - Add installers for Claude Code (`scripts/install_claude.py`) and Codex (`scripts/install_codex.py`) next to the OMP one, all reading `workflow-skills.json`, with `--dry-run`, backups, and byte-preserving managed-block merges. Add plugin layouts: `.claude-plugin/` (plugin and marketplace manifests) and a root `plugin.json` with `.agents/plugins/marketplace.json` for Codex.
 - The papercuts helper's default state directory is now `$PAPERCUTS_STATE_DIR`, else the OMP agent directory when OMP is present, else `~/.papercuts/state`.

@@ -148,7 +148,7 @@ class RepositoryTests(unittest.TestCase):
             text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
             front = re.match(r"---\r?\n(.*?)\r?\n---", text, re.DOTALL)
             self.assertIsNotNone(front, name)
-            self.assertRegex(front.group(1), rf"(?m)^name: {re.escape(name)}\s*$")
+            self.assertRegex(front.group(1), rf'(?m)^name: "?{re.escape(name)}"?\s*$')
             self.assertRegex(front.group(1), r"(?m)^description: (?:[>|][-+]?\s*$|.{40,})")
 
     def test_skill_directories_match_the_manifest(self):

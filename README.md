@@ -1,6 +1,6 @@
 # Agent skills
 
-Eight working principles and 18 on-demand skills for coding agents. The principles are short always-on rules that keep an agent honest and safe. The skills hold the longer procedures (clarify, plan, build, review, communicate) and load only when a job needs them. Everything is written once in the open [`SKILL.md`](https://agentskills.io) format and installs into Claude Code, Codex and OMP; Cursor is planned.
+Eight working principles and 22 on-demand skills for coding agents. The principles are short always-on rules that keep an agent honest and safe. The skills hold the longer procedures (clarify, plan, build, review, communicate) and load only when a job needs them. Everything is written once in the open [`SKILL.md`](https://agentskills.io) format and installs into Claude Code, Codex and OMP; Cursor is planned.
 
 ## The principles
 
@@ -8,26 +8,32 @@ Eight working principles and 18 on-demand skills for coding agents. The principl
 
 ## The skills
 
-| Job | Skill | Use when |
-| --- | --- | --- |
-| **Clarify** | [grilling](skills/grilling/SKILL.md) | A plan or request has open choices to settle with the user. |
-| | [domain-modeling](skills/domain-modeling/SKILL.md) | Terms are fuzzy or a decision deserves an ADR. |
-| | [research](skills/research/SKILL.md) | You need primary-source facts for one bounded question. |
-| **Plan** | [prototype](skills/prototype/SKILL.md) | A design question is easier to answer with a throwaway demo. |
-| | [wayfinder](skills/wayfinder/SKILL.md) | The work is large, uncertain and spans sessions. |
-| | [to-spec](skills/to-spec/SKILL.md) | Agreed scope needs a written specification. |
-| | [to-tickets](skills/to-tickets/SKILL.md) | Agreed scope should become verifiable work items. |
-| **Build** | [ponytail](skills/ponytail/SKILL.md) | Any coding task: the smallest complete change. |
-| | [visual-edit](skills/visual-edit/SKILL.md) | The user wants to edit a running local app visually. |
-| | [eval-driven](skills/eval-driven/SKILL.md) | You change a prompt, model or rule that makes automated decisions. |
-| **Review** | [review-gates](skills/review-gates/SKILL.md) | A risky change, a merge, a review loop, or a spec, audit or plan to approve. |
-| | [demo-bar](skills/demo-bar/SKILL.md) | A UI demo or mock is about to go to the user. |
-| **Communicate** | [user-run-scripts](skills/user-run-scripts/SKILL.md) | The user will run a script or checklist by hand. |
-| | [ste-writing](skills/ste-writing/SKILL.md) | Text must be clearer: "STE", "simplified English", a runbook. |
-| **Visualize** | [visualize-diagram](skills/visualize-diagram/SKILL.md) | "Draw" or "map" how code or a system fits together. |
-| | [visualize-webpage](skills/visualize-webpage/SKILL.md) | The explanation should be one interactive HTML page. |
-| **Maintain** | [coordinator](skills/coordinator/SKILL.md) | Many agents, overnight, restarts, usage limits, status reports. |
-| | [papercuts-maintenance](skills/papercuts-maintenance/SKILL.md) | Recorded friction is due for review (needs the [Papercuts](https://github.com/treygoff24/papercuts) CLI). |
+| Job | Skill | Use when | Source |
+| --- | --- | --- | --- |
+| **Clarify** | [grilling](skills/grilling/SKILL.md) | A plan or request has open choices to settle with the user. | [Matt Pocock](https://github.com/mattpocock/skills) |
+| | [domain-modeling](skills/domain-modeling/SKILL.md) | Terms are fuzzy or a decision deserves an ADR. | [Matt Pocock](https://github.com/mattpocock/skills) |
+| | [research](skills/research/SKILL.md) | You need primary-source facts for one bounded question. | [Matt Pocock](https://github.com/mattpocock/skills) |
+| **Plan** | [prototype](skills/prototype/SKILL.md) | A design question is easier to answer with a throwaway demo. | [Matt Pocock](https://github.com/mattpocock/skills) |
+| | [wayfinder](skills/wayfinder/SKILL.md) | The work is large, uncertain and spans sessions. | [Matt Pocock](https://github.com/mattpocock/skills), adapted |
+| | [to-spec](skills/to-spec/SKILL.md) | Agreed scope needs a written specification. | [Matt Pocock](https://github.com/mattpocock/skills), adapted |
+| | [to-tickets](skills/to-tickets/SKILL.md) | Agreed scope should become verifiable work items. | [Matt Pocock](https://github.com/mattpocock/skills), adapted |
+| **Build** | [ponytail](skills/ponytail/SKILL.md) | Any coding task: the smallest complete change. | [Ponytail](https://github.com/DietrichGebert/ponytail) |
+| | [visual-edit](skills/visual-edit/SKILL.md) | The user wants to edit a running local app visually. | [Builder.io](https://github.com/BuilderIO/skills) |
+| | [eval-driven](skills/eval-driven/SKILL.md) | You change a prompt, model or rule that makes automated decisions. | original |
+| | [rex-workspace](skills/rex-workspace/SKILL.md) | The user wants a Rex script that opens a project's tabs and panes in one command. | original |
+| **Review** | [review-gates](skills/review-gates/SKILL.md) | A risky change, a merge, a review loop, or a spec, audit or plan to approve. | original |
+| | [demo-bar](skills/demo-bar/SKILL.md) | A UI demo or mock is about to go to the user. | original |
+| **Communicate** | [user-run-scripts](skills/user-run-scripts/SKILL.md) | The user will run a script or checklist by hand. | original |
+| | [ste-writing](skills/ste-writing/SKILL.md) | Text must be clearer: "STE", "simplified English", a runbook. | original |
+| | [iceberg](skills/iceberg/SKILL.md) | One topic explained at four depths, from the tip to the open questions. | original |
+| | [socratic-tutor](skills/socratic-tutor/SKILL.md) | The user asks to be taught, quizzed or drilled to mastery on a topic. | [Jane Street](https://github.com/janestreet/agent_skills) |
+| **Visualize** | [visualize-diagram](skills/visualize-diagram/SKILL.md) | "Draw" or "map" how code or a system fits together. | original |
+| | [visualize-webpage](skills/visualize-webpage/SKILL.md) | The explanation should be one interactive HTML page. | original |
+| **Maintain** | [coordinator](skills/coordinator/SKILL.md) | Many agents, overnight, restarts, usage limits, status reports. | original |
+| | [autonomous-run](skills/autonomous-run/SKILL.md) | Unattended work: stop cleanly at a usage limit, wake after the reset, resume cut-off agents. | original |
+| | [papercuts-maintenance](skills/papercuts-maintenance/SKILL.md) | Recorded friction is due for review (needs the [Papercuts](https://github.com/treygoff24/papercuts) CLI). | original; uses the external [Papercuts](https://github.com/treygoff24/papercuts) CLI |
+
+**Source.** *original* means written for this repository. Other skills come from the linked upstream (MIT); *adapted* means we changed the upstream text. Pinned commits, licences and exactly what changed are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). `socratic-tutor` and `visual-edit` also carry an `OMP.md` of our own.
 
 Skill bodies are tool-neutral. A skill that needs tool-specific steps has an optional `OMP.md` beside it.
 
@@ -76,4 +82,4 @@ Update scripts with `git pull` and run them again; update plugins with `claude p
 
 ## Credits
 
-Built on skills by [Matt Pocock](https://github.com/mattpocock/skills), [Ponytail](https://github.com/DietrichGebert/ponytail), [Builder.io](https://github.com/BuilderIO/skills) and [Papercuts](https://github.com/treygoff24/papercuts) (all MIT). Other sources and licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). This repository's own code and guidance are MIT; see [LICENSE](LICENSE).
+Built on skills by [Matt Pocock](https://github.com/mattpocock/skills), [Ponytail](https://github.com/DietrichGebert/ponytail), [Builder.io](https://github.com/BuilderIO/skills), [Jane Street](https://github.com/janestreet/agent_skills) and [Papercuts](https://github.com/treygoff24/papercuts) (all MIT). Other sources and licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). This repository's own code and guidance are MIT; see [LICENSE](LICENSE).
