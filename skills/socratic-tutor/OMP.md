@@ -1,8 +1,8 @@
-# Socratic tutor: tutoring from lecture files
+## In OMP: tutoring from lecture files
 
-This file is not part of the upstream skill. It adds how to use `SKILL.md` when the user keeps lecture files, and where to save progress; read both. `SKILL.md` itself is unchanged from its source.
+Our own addition, not upstream text: how to use the skill above when the user keeps lecture files, and where to save progress.
 
-## Tutor from a lecture, not from memory
+### Tutor from a lecture, not from memory
 
 The user may keep lectures as Markdown files, one per lecture, in a folder they name (here written `<lectures>/<course>/<NN-slug>.md`, with a `course.md` per course). Each lecture is expected to have been checked against primary sources. When the user asks to be tutored on a topic that a lecture covers, or names a lecture or a course:
 
@@ -20,7 +20,7 @@ The user may keep lectures as Markdown files, one per lecture, in a folder they 
 
 If the user names a lecture that they say has not had its final review, tell them so first.
 
-## Saving progress
+### Saving progress
 
 The skill's "save state" emits a block to paste later. Also write it to a file so that it survives the session:
 
@@ -30,6 +30,6 @@ Write the state block there on "save state", at the end of a session, and after 
 
 Never write anything else in that folder, and never edit the lecture files.
 
-## How to start a session
+### How to start a session
 
-The user will say something like "tutor me on the agent loop lecture" or "quiz me on system design lecture 3". Confirm the lecture in one line (course, title), then follow `SKILL.md` from "Session start".
+The user will say something like "tutor me on the agent loop lecture" or "quiz me on system design lecture 3". Confirm the lecture in one line (course, title), then follow the skill above from "Session start".

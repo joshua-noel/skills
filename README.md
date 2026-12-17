@@ -33,9 +33,14 @@ Eight working principles and 22 on-demand skills for coding agents. The principl
 | | [autonomous-run](skills/autonomous-run/SKILL.md) | Unattended work: stop cleanly at a usage limit, wake after the reset, resume cut-off agents. | original |
 | | [papercuts-maintenance](skills/papercuts-maintenance/SKILL.md) | Recorded friction is due for review (needs the [Papercuts](https://github.com/treygoff24/papercuts) CLI). | original; uses the external [Papercuts](https://github.com/treygoff24/papercuts) CLI |
 
-**Source.** *original* means written for this repository. Other skills come from the linked upstream (MIT); *adapted* means we changed the upstream text. Pinned commits, licences and exactly what changed are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). `socratic-tutor` and `visual-edit` also carry an `OMP.md` of our own.
+**Source.** *original* means written for this repository. Other skills come from the linked upstream (MIT); *adapted* means we changed the upstream text. Pinned commits, licences and exactly what changed are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Where an upstream skill has an `OMP.md`, that file is ours.
 
-Skill bodies are tool-neutral. A skill that needs tool-specific steps has an optional `OMP.md` beside it.
+Skill bodies (`SKILL.md`) are tool-neutral. A skill that needs OMP-specific steps has an `OMP.md` beside it; the OMP installer appends it to the installed `SKILL.md`, so one read holds both, and other tools ignore it. Eleven skills have one:
+
+- **grilling** asks each round as one `ask` form, with your recommendations preselected, and treats a timed-out form as unanswered.
+- **research**, **wayfinder** and **review-gates** send their agents as `task` calls (review-gates uses the bundled `reviewer`) and brief them fully, since subagents do not get `AGENTS.md`.
+- **visual-edit**, **visualize-diagram** and **visualize-webpage** check their results in OMP's browser.
+- **autonomous-run**, **papercuts-maintenance**, **rex-workspace** and **socratic-tutor** add OMP commands, paths and file locations.
 
 ## Install for your tool
 
@@ -68,7 +73,7 @@ cargo install papercuts --version 0.2.0 --locked   # once
 python scripts/install_omp.py --dry-run
 python scripts/install_omp.py                      # then restart OMP
 ```
-This **replaces** the skills catalog and the native `agents` directory (both backed up outside discovery), merges managed blocks into global `AGENTS.md` and `RULES.md`, and sets the skill allowlist with `omp config`. The block is the tool-neutral core plus an OMP-only add-on (`omp/AGENTS.md`). Other settings are kept; a failed install restores the previous files. `--agent-dir PATH` targets another agent directory.
+Each skill's `OMP.md` is appended to its installed `SKILL.md`. This **replaces** the skills catalog and the native `agents` directory (both backed up outside discovery), merges managed blocks into global `AGENTS.md` and `RULES.md`, and sets the skill allowlist with `omp config`. The block is the tool-neutral core plus an OMP-only add-on (`omp/AGENTS.md`). Other settings are kept; a failed install restores the previous files. `--agent-dir PATH` targets another agent directory.
 
 *Local overlay (OMP).* Machine- or person-specific practice does not belong in a public repo, so the installer merges extra **skills and custom agents** from a directory outside it: `--overlay PATH`, else `<agent-dir>/local-overlay`, laid out as `skills/<name>/SKILL.md` and `agents/<name>.md`. Overlay items are reinstalled each time and their contents are never printed. This is also where a third-party skill such as [diagram-design](https://github.com/cathrynlavery/diagram-design) (MIT, not bundled) or a machine-limits skill for `coordinator` goes. The install stops before changing anything if an overlay name clashes with a repository skill or bundled agent, a `name:` differs from its file or directory, or the overlay sits inside this repo or the replaced directories.
 

@@ -7,6 +7,7 @@
 - License: MIT, Copyright (c) 2026 Matt Pocock; see `licenses/mattpocock-LICENSE`.
 - Source bundles: engineering `domain-modeling`, `research`, `prototype`, `wayfinder`, `setup-matt-pocock-skills`, `to-spec`, `to-tickets`; productivity `grilling`.
 - The setup guide and templates are bundled under `skills/wayfinder/setup/` rather than exposed as a separate skill. Its skill frontmatter and invocation metadata were removed. Wayfinder, to-spec, and to-tickets were adapted to use that shared guide instead of the upstream setup command; other source bundles and setup templates retain their upstream contents. OMP integration guidance is in `omp/`.
+- One added file each in `skills/grilling`, `skills/research` and `skills/wayfinder`: `OMP.md` (our own OMP-specific steps, not upstream text). The OMP installer appends it to the installed `SKILL.md`; the repository copy of `SKILL.md` is unchanged.
 
 ## Ponytail
 

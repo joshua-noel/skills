@@ -140,12 +140,21 @@ def preflight(repo, agent_dir, overlay_path=None):
     return skills, instructions, omp, papercuts, overlay
 
 
+def merge_omp_notes(skill_dir):
+    """Append a skill's OMP.md to its SKILL.md, so one `skill://` read holds both."""
+    notes = skill_dir / "OMP.md"
+    if not notes.is_file():
+        return
+    skill = skill_dir / "SKILL.md"
+    write_text(skill, read_text(skill).rstrip() + "\n\n" + read_text(notes).strip() + "\n")
+    notes.unlink()
+
+
 def config_values(skills):
     return {
         "skills.includeSkills": [name for name, _ in skills],
         "skills.enableSkillCommands": True,
-        "skills.enableClaudeUser": False,
-        "skills.enableCodexUser": False,
+        # OMP never reads Claude Code or Codex home-directory skills; it has no setting for them.
         "skills.enableAgentsUser": False,
     }
 
@@ -213,6 +222,7 @@ def install(repo, agent_dir, dry_run=False, overlay_path=None):
         incoming.mkdir()
         for name, source in skills:
             shutil.copytree(source, incoming / name, symlinks=True)
+            merge_omp_notes(incoming / name)
         for name, content in instructions.items():
             write_text(stage / name, content)
         if overlay and overlay[2]:
