@@ -18,6 +18,10 @@
     { "name": "visualize-diagram", "path": "skills/visualize-diagram" },
     { "name": "visualize-webpage", "path": "skills/visualize-webpage" },
     { "name": "coordinator", "path": "skills/coordinator" },
-    { "name": "papercuts-maintenance", "path": "skills/papercuts-maintenance" }
+    { "name": "papercuts-maintenance", "path": "skills/papercuts-maintenance" },
+    { "name": "autonomous-run", "path": "skills/autonomous-run" },
+    { "name": "iceberg", "path": "skills/iceberg" },
+    { "name": "rex-workspace", "path": "skills/rex-workspace" },
+    { "name": "socratic-tutor", "path": "skills/socratic-tutor" }
   ]
 }

@@ -65,6 +65,19 @@ class OverlayTests(unittest.TestCase):
                 self.assertEqual(json.loads(allowlist[2]), ["example", "machine-practice"])
                 self.assertNotIn("secret-ish", out)
 
+    def test_omp_notes_are_appended_to_the_installed_skill(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            repo, target = make_repo(base), base / "home/agent"
+            (repo / "skills/example/OMP.md").write_text("## In OMP\n\nUse the ask tool.\n", encoding="utf-8")
+            self.run_install(repo, target)
+            installed = target / "skills/example"
+            text = (installed / "SKILL.md").read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("---\nname: example\n"))
+            self.assertTrue(text.endswith("## In OMP\n\nUse the ask tool.\n"))
+            self.assertFalse((installed / "OMP.md").exists())
+            self.assertTrue((repo / "skills/example/OMP.md").exists())
+
     def test_dry_run_with_overlay_changes_nothing_and_hides_contents(self):
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary)
@@ -148,7 +161,7 @@ class RepositoryTests(unittest.TestCase):
             text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
             front = re.match(r"---\r?\n(.*?)\r?\n---", text, re.DOTALL)
             self.assertIsNotNone(front, name)
-            self.assertRegex(front.group(1), rf"(?m)^name: {re.escape(name)}\s*$")
+            self.assertRegex(front.group(1), rf'(?m)^name: "?{re.escape(name)}"?\s*$')
             self.assertRegex(front.group(1), r"(?m)^description: (?:[>|][-+]?\s*$|.{40,})")
 
     def test_skill_directories_match_the_manifest(self):
